@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "analytics-engine"
+version = "1.0.0"
+description = "Data-quality checks and satisfaction modelling for the Olist e-commerce warehouse"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Keval Rakholiya" }]
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "scikit-learn>=1.3",
+    "SQLAlchemy>=2.0",
+    "psycopg[binary]>=3.1",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+notebooks = ["jupyter", "matplotlib", "seaborn"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+analytics-engine = "analytics_engine.cli:main"
+
+[tool.setuptools]
+packages = ["analytics_engine"]
+
+[tool.setuptools.package-data]
+analytics_engine = ["sql/*.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["postgres: needs a seeded PostgreSQL warehouse (set PG_TEST_URL)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["Analytics/*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
