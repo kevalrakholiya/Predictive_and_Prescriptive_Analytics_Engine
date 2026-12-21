@@ -19,7 +19,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-notebooks = ["jupyter", "matplotlib", "seaborn"]
+notebooks = ["jupyter", "matplotlib", "seaborn", "scipy", "pulp"]
 dev = ["pytest>=8", "ruff>=0.5"]
 
 [project.scripts]
