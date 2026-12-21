@@ -1,2 +1,17 @@
 Data/
 *.csv
+
+# Timestamped heatmap archives (correlation_matrix_latest.png is the tracked copy)
+Analytics/descriptive_exports/correlation_matrix_2*.png
+
+# Python
+__pycache__/
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local credentials (DB_URL)
+.env
