@@ -20,6 +20,17 @@ The system integrates ETL pipelines, a PostgreSQL-based warehouse, and Power BI 
 
 ---
 
+## Credits and authorship
+
+The original warehouse design, Pentaho ETL, SQL, analysis notebooks and Power BI dashboard were built as the **Group 1 home exam for BID3000: Business Intelligence and Data Warehouse (Autumn 2025, Prof. Peyman Teymoori)**. The project's original data dictionary credits **Lidor Shachar, Andreas Moen and Lars Andreas Strand** as its authors. The original ERD, data dictionary and user guide are in this repository's history (removed in commit `d061e6d`).
+
+**My work (Keval Rakholiya)** in this repository adds the engineering around that warehouse:
+
+- the `analytics_engine` package: 41 SQL data-quality checks and a reproducible model-training step
+- a synthetic seed dataset and PostgreSQL integration tests
+- GitHub Actions CI that applies the schema to a real Postgres 16 database and runs every analytical query
+- the Makefile, cleanup of duplicate exports, and the rewritten documentation
+
 ## Results
 
 From the notebook runs on the full Olist dataset (exports in [`Analytics/`](Analytics)):
